@@ -60,26 +60,52 @@ export default async function (payload: UpdatePayload) {
       }
     }
 
-    // First get the document to obtain optimisticLockingVersion
-    const doc = (await documentsClient.getDocument({
-      id: payload.id,
-    })) as DocumentResponse;
+    const newName = payload.name?.trim();
 
-    const version = doc.metadata?.version || doc.version;
-    if (!version) {
-      throw new Error(`Unable to retrieve version for dashboard ${payload.id} — cannot safely update`);
+    // Rename first: updateDocument needs the current optimisticLockingVersion.
+    // Visibility is changed afterwards through the dedicated makePublic/makePrivate
+    // operations (updateDocument's isPrivate field is deprecated), which need no version.
+    if (newName !== undefined) {
+      const doc = (await documentsClient.getDocument({
+        id: payload.id,
+      })) as DocumentResponse;
+
+      const version = doc.metadata?.version || doc.version;
+      if (!version) {
+        throw new Error(`Unable to retrieve version for dashboard ${payload.id} — cannot safely update`);
+      }
+      console.log(`Document ${payload.id} has version: ${version}`);
+
+      await documentsClient.updateDocument({
+        id: payload.id,
+        optimisticLockingVersion: version,
+        body: { name: newName },
+      });
     }
-    console.log(`Document ${payload.id} has version: ${version}`);
 
-    const updateBody: { name?: string; isPrivate?: boolean } = {};
-    if (payload.name !== undefined) updateBody.name = payload.name.trim();
-    if (payload.isPrivate !== undefined) updateBody.isPrivate = payload.isPrivate;
-
-    await documentsClient.updateDocument({
-      id: payload.id,
-      optimisticLockingVersion: version,
-      body: updateBody,
-    });
+    if (payload.isPrivate !== undefined) {
+      try {
+        if (payload.isPrivate) {
+          await documentsClient.makePrivate({ id: payload.id });
+        } else {
+          await documentsClient.makePublic({ id: payload.id });
+        }
+      } catch (visibilityErr: unknown) {
+        if (newName === undefined) throw visibilityErr;
+        // The rename already succeeded and cannot be rolled back — report partial success.
+        const e = visibilityErr as ApiError;
+        console.error(`Dashboard ${payload.id} renamed but visibility update failed:`, e);
+        return {
+          statusCode: 207,
+          body: {
+            id: payload.id,
+            name: newName,
+            message: "Dashboard renamed but visibility update failed",
+            visibilityWarning: e.message || "visibility update failed",
+          },
+        };
+      }
+    }
 
     let message: string;
     if (payload.name !== undefined && payload.isPrivate !== undefined) {
@@ -98,7 +124,7 @@ export default async function (payload: UpdatePayload) {
       body: {
         message,
         id: payload.id,
-        ...(payload.name !== undefined && { name: updateBody.name }),
+        ...(newName !== undefined && { name: newName }),
         ...(payload.isPrivate !== undefined && { isPrivate: payload.isPrivate }),
       },
     };

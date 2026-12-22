@@ -73,7 +73,7 @@ export default async function (payload: FilePayload) {
 
     // Note: documentsClient.createDocument always creates documents as private —
     // the body's isPrivate field is not honored on create. To make a document
-    // public we must follow up with updateDocument.
+    // public we must follow up with makePublic.
     const body: {
       name: string;
       type: string;
@@ -95,15 +95,7 @@ export default async function (payload: FilePayload) {
 
     if (isPrivate === false) {
       try {
-        const created = (await documentsClient.getDocument({
-          id: result.id,
-        })) as { metadata?: { version?: string }; version?: string };
-        const version = created.metadata?.version || created.version || "";
-        await documentsClient.updateDocument({
-          id: result.id,
-          optimisticLockingVersion: version,
-          body: { isPrivate: false },
-        });
+        await documentsClient.makePublic({ id: result.id });
         console.log(`File ${result.id} updated to public`);
       } catch (updateErr: unknown) {
         const e = updateErr as ApiError;
@@ -113,7 +105,7 @@ export default async function (payload: FilePayload) {
           body: {
             id: result.id,
             message: "File created but visibility update to public failed",
-            visibilityWarning: e.message || "updateDocument failed",
+            visibilityWarning: e.message || "makePublic failed",
           },
         };
       }
