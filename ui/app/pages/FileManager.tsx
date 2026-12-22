@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { looksLikeLaunchpad, nameFromFile } from "../utils/document";
 import { getCurrentUserDetails, getEnvironmentUrl } from "@dynatrace-sdk/app-environment";
-import { Page } from "@dynatrace/strato-components-preview/layouts";
 import {
   Heading,
   Paragraph,
   Strong,
 } from "@dynatrace/strato-components/typography";
-import { Container, Flex } from "@dynatrace/strato-components/layouts";
+import { Container, Flex, PageLayout } from "@dynatrace/strato-components/layouts";
 import { Button } from "@dynatrace/strato-components/buttons";
 import { showToast } from "@dynatrace/strato-components-preview/notifications";
 import {
@@ -859,16 +858,16 @@ export const FileManager = () => {
   };
 
   return (
-    <Page>
-      <Page.Header>
+    <PageLayout>
+      <PageLayout.Header>
         <Flex flexDirection="column" gap={8}>
           <Heading level={1}>Document Manager</Heading>
           <Paragraph>
             Upload, manage, export, and delete document files. Shows all document types except notebooks and dashboards (launchpads are included).
           </Paragraph>
         </Flex>
-      </Page.Header>
-      <Page.Main>
+      </PageLayout.Header>
+      <PageLayout.Content>
         <Container>
           <Flex flexDirection="column" gap={32}>
             {/* Single Upload Section */}
@@ -1708,7 +1707,7 @@ export const FileManager = () => {
             </div>
           </div>
         )}
-      </Page.Main>
-    </Page>
+      </PageLayout.Content>
+    </PageLayout>
   );
 };

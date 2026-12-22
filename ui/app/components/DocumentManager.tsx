@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { getCurrentUserDetails, getEnvironmentUrl } from "@dynatrace-sdk/app-environment";
-import { Page } from "@dynatrace/strato-components-preview/layouts";
 import {
   Heading,
   Paragraph,
   Strong,
 } from "@dynatrace/strato-components/typography";
-import { Container, Flex } from "@dynatrace/strato-components/layouts";
+import { Container, Flex, PageLayout } from "@dynatrace/strato-components/layouts";
 import { Button } from "@dynatrace/strato-components/buttons";
 import { showToast } from "@dynatrace/strato-components-preview/notifications";
 import {
@@ -404,9 +403,9 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
           deletedNames.push(name);
           results.push({
             name,
-            id: (responseData.body?.id as string | undefined) || id,
+            id: responseData.body?.id || id,
             success: true,
-            message: (responseData.body?.message as string | undefined) || `${entityName} deleted successfully`,
+            message: responseData.body?.message || `${entityName} deleted successfully`,
           });
         } else {
           console.error(`Failed to delete ${name}:`, responseData);
@@ -416,7 +415,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
             name,
             id,
             success: false,
-            message: (responseData.body?.message as string | undefined) || `Failed to delete ${entityNameLower}`,
+            message: responseData.body?.message || `Failed to delete ${entityNameLower}`,
           });
         }
       } catch (error) {
@@ -668,9 +667,9 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
           successNames.push(name);
           results.push({
             name,
-            id: (responseData.body?.id as string | undefined) || id,
+            id: responseData.body?.id || id,
             success: true,
-            message: (responseData.body?.message as string | undefined) || `${entityName} updated successfully`,
+            message: responseData.body?.message || `${entityName} updated successfully`,
           });
         } else {
           console.error(`Failed to update ${name}:`, responseData);
@@ -680,7 +679,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
             name,
             id,
             success: false,
-            message: (responseData.body?.message as string | undefined) || `Failed to update ${entityNameLower}`,
+            message: responseData.body?.message || `Failed to update ${entityNameLower}`,
           });
         }
       } catch (error) {
@@ -781,7 +780,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
         showToast({
           title: "Rename failed",
           message:
-            (responseData.body?.message as string | undefined) ||
+            responseData.body?.message ||
             `Failed to rename ${entityNameLower}`,
           type: "critical",
         });
@@ -879,7 +878,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
           successNames.push(currentName);
           results.push({
             name: newName,
-            id: (responseData.body?.id as string | undefined) || document.id,
+            id: responseData.body?.id || document.id,
             success: true,
             message: `Renamed to "${newName}"`,
           });
@@ -890,7 +889,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
             name: currentName,
             id: document.id,
             success: false,
-            message: (responseData.body?.message as string | undefined) || `Failed to prefix ${entityNameLower}`,
+            message: responseData.body?.message || `Failed to prefix ${entityNameLower}`,
           });
         }
       } catch (error) {
@@ -1073,16 +1072,16 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
   };
 
   return (
-    <Page>
-      <Page.Header>
+    <PageLayout>
+      <PageLayout.Header>
         <Flex flexDirection="column" gap={8}>
           <Heading level={1}>{entityName} Manager</Heading>
           <Paragraph>
             Upload, manage, export, and delete {entityNamePluralLower} in bulk.
           </Paragraph>
         </Flex>
-      </Page.Header>
-      <Page.Main>
+      </PageLayout.Header>
+      <PageLayout.Content>
         <Container>
           <Flex flexDirection="column" gap={32}>
             {/* Bulk Upload Section */}
@@ -1907,7 +1906,7 @@ export const DocumentManager = ({ config }: DocumentManagerProps) => {
             </Flex>
           </Flex>
         </Container>
-      </Page.Main>
-    </Page>
+      </PageLayout.Content>
+    </PageLayout>
   );
 };
