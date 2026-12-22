@@ -5,6 +5,16 @@ See `rules/common/decisions.md` for the logging format and rules.
 
 ---
 
+## 2026-12-22 — Deferred: Deploying the Four Standalone Apps
+
+**Chosen:** User decision: do not deploy the four standalone single-feature apps (notebooks, dashboards, lookup, documents). Only the combined app (`my.dt.file.manager`) is deployed. Tabled and not planned — no task, phase or schedule is attached to it. The configs, `appTarget.<name>.ts` files, `scripts/with-target.mjs` and the `deploy:*`/`start:*` scripts stay in the repo unchanged.
+**Alternatives:** (1) Remove the standalone configs and tooling — not done, it would reverse the 2026-07-06 decision and it is not known whether any of those apps are installed in a tenant. (2) Deploy them now — not wanted.
+**Why:** User decision. No further reason was recorded; the combined app already provides all four features.
+**Trade-offs:** The standalone configs and scripts remain maintained but unused, and every release still bumps the version in all five `app.config*.json` files. There is no reduced-scope app for giving separate groups narrower access.
+**Revisit if:** Separate user groups need a narrower OAuth scope set per feature, or the standalone tooling is judged not worth carrying and should be removed.
+
+---
+
 ## 2026-12-22 — Do Not Use `app.hidden` to Keep the App Off the Launcher
 
 **Chosen:** User decision: remove `"hidden": true` from `app.config.json` (shipped in 0.5.7, reverted in 0.5.8).

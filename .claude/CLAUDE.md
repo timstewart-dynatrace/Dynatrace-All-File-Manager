@@ -101,6 +101,8 @@ npm run info       # Show CLI and environment info
 
 This codebase deploys as the combined app (`npm run deploy`) or as one of four standalone apps that coexist in the same Dynatrace environment, each requesting only the OAuth scopes its feature needs: `npm run deploy:notebooks`, `deploy:dashboards`, `deploy:lookup`, `deploy:documents` (matching `start:*` scripts for local preview). See `.claude/architecture.md` → "Deployment Targets" for the full mechanism (`scripts/with-target.mjs` config swap) and `.claude/DECISIONS.md` (2026-07-06) for why this approach was chosen over separate repos.
 
+**Status:** only the combined app is deployed. Deploying the four standalone apps is tabled and not planned (see `.claude/DECISIONS.md`, 2026-12-22); do not schedule or suggest it unprompted.
+
 ## Dynatrace SDK Reference
 
 **Always consult these resources when working with Dynatrace APIs:**
