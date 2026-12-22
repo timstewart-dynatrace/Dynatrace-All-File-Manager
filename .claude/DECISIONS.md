@@ -15,6 +15,24 @@ See `rules/common/decisions.md` for the logging format and rules.
 
 ---
 
+## 2026-07-21 — Deferred: Share Notebooks/Dashboards with Named Individuals (Direct Shares)
+
+**Chosen:** Defer implementation — record as future enhancement. User decision: document the approach, do not build it now.
+**Alternatives:** Implement a "smallest useful" slice now (grant-only, read-only, users + groups, alongside the existing link flow, Notebooks + Dashboards only) — scoped at roughly one focused session.
+**Why:** Today's sharing (`api/notebooksShare.function.ts`, `api/dashboardsShare.function.ts`, `api/filesShare.function.ts`) uses `environmentSharesClient.createEnvironmentShare()`, which produces a link claimable by anyone in the tenant. The environment-share API has no recipient concept at all — its request body is only `{ documentId, access }` — so named-individual sharing cannot be layered onto the existing endpoints. It requires a different API family, `directSharesClient` in the already-installed `@dynatrace-sdk/client-document`, plus a user-lookup step. Findings worth keeping so this doesn't need re-researching:
+
+- **Sharing:** `directSharesClient.createDirectShare({ body: { documentId, access, recipients }, sendNotification: true })`, then `addDirectShareRecipients()` for subsequent additions. Recipients are `{ id, type: "user" | "group" }`.
+- **Critical constraint:** a document can have at most **one direct-share per access type**. Bulk sharing must therefore be find-or-create (`listDirectShares({ filter: "documentId=='<id>'" })` → create if absent, else add recipients). A plain create fails with `ShareAlreadyExists` the second time a person is added to the same notebook — the inverse of the existing bulk loop's "share exists → skip" logic.
+- **Recipients are SSO UUIDs, not emails,** and the API explicitly does **not** validate them ("technically possible, albeit pointless, to add non-existing users"). A free-text email field would silently no-op on every typo, so recipient input must come from a resolved picker.
+- **User lookup:** `usersAndGroupsClient` in the already-installed `@dynatrace-sdk/client-iam` — `getActiveUsersForOrganizationalLevel({ levelType: "environment", levelId: getEnvironmentId(), partialString })` returns `{ uid, email, name, surname }`; `getVisibleGroupsForAccount()` for groups. `partialString` has a 3-character minimum.
+- **New scopes required:** `document:direct-shares:read`, `document:direct-shares:write` (plus `:delete` only if revoke is added), `iam:users:read`, `iam:groups:read` — on `app.config.json` and the affected `app.config.<target>.json` files.
+- **Two unknowns to verify first:** (1) whether `getEnvironmentId()` resolves inside an app function (server side) or must be passed from the UI; (2) whether the account-level `iam:*` scopes need an account-admin consent step that the `document:*` scopes did not.
+
+**Trade-offs:** Bulk sharing remains link-based only — a share link is claimable by anyone in the environment who receives it, so distribution control is by link handling rather than by identity. Users needing per-person grants must do them one document at a time in the native Notebooks/Dashboards share dialog, which defeats the purpose of a bulk manager. The `@dynatrace-sdk/client-iam` dependency stays installed but unused.
+**Revisit if:** Users need to grant access to specific people across many notebooks at once, or link-based sharing proves too permissive for a tenant's governance requirements. If revisited, also decide whether the shared-vs-per-entity function question applies: direct shares are entity-agnostic, so one `api/directShare.function.ts` could serve both Notebooks and Dashboards, unlike the current byte-identical-per-entity `*Share.function.ts` files.
+
+---
+
 ## 2026-07-06 — Standalone Single-Feature Apps via Config Swap, Not Separate Repos
 
 **Chosen:** User decision: keep one codebase. Add a build-time feature flag (`ui/app/appTarget.ts`, swapped per target) plus four additional `app.config.<feature>.json` files, each with a unique `app.id`/name/reduced OAuth scopes. A new script (`scripts/with-target.mjs`) swaps the active `app.config.json` and `appTarget.ts` before running any `dt-app` command, then restores the combined-app originals afterward — including on failure or Ctrl+C.
