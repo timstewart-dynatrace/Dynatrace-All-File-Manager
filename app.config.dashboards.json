@@ -3,7 +3,7 @@
   "environmentUrl": "https://yhu28601.apps.dynatrace.com/",
   "app": {
     "name": "Dynatrace Dashboard Manager",
-    "version": "0.5.7",
+    "version": "0.5.8",
     "description": "Bulk management utilities for Dynatrace dashboards",
     "id": "my.dt.dashboard.manager",
     "icon": "ui/assets/dashboard.svg",
