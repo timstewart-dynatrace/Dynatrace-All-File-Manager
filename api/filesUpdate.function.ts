@@ -1,10 +1,5 @@
 import { documentsClient } from "@dynatrace-sdk/client-document";
 
-interface DocumentResponse {
-  metadata?: { version?: string };
-  version?: string;
-}
-
 interface ApiError {
   statusCode?: number;
   message?: string;
@@ -27,23 +22,21 @@ export default async function (payload: UpdatePayload) {
       };
     }
 
-    const doc = (await documentsClient.getDocument({
-      id: payload.id,
-    })) as DocumentResponse;
-
-    const version = doc.metadata?.version || doc.version;
-    if (!version) {
-      throw new Error(`Unable to retrieve version for file ${payload.id} — cannot safely update`);
+    if (payload.isPrivate === undefined) {
+      return {
+        statusCode: 400,
+        body: {
+          message: "Nothing to update: provide isPrivate",
+        },
+      };
     }
-    console.log(`Document ${payload.id} has version: ${version}`);
 
-    await documentsClient.updateDocument({
-      id: payload.id,
-      optimisticLockingVersion: version,
-      body: {
-        isPrivate: payload.isPrivate,
-      },
-    });
+    // updateDocument's isPrivate field is deprecated — use the dedicated operations.
+    if (payload.isPrivate) {
+      await documentsClient.makePrivate({ id: payload.id });
+    } else {
+      await documentsClient.makePublic({ id: payload.id });
+    }
 
     const visibility = payload.isPrivate ? "private" : "public";
     console.log(`File ${payload.id} updated to ${visibility}`);
