@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `getLookupFileContent.function.ts`: downloads that hit the 100,000-record query limit now report `truncated: true` instead of silently returning an incomplete file.
 - `uploadLookupFile.function.ts`: added path-traversal guard, a 10 MB content size limit, and an empty-content check.
 
+### Removed
+- Unused dependency `@dynatrace-sdk/client-classic-environment-v2` (nothing imported it and no installed package depends on it).
+- Six unused template images from `ui/assets/` (`community`, `data`, `devportal`, each with a `_dark` variant).
+
 ## [0.5.4] - 2026-05-27
 
 ### Changed
