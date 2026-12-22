@@ -3,7 +3,7 @@
   "environmentUrl": "https://yhu28601.apps.dynatrace.com/",
   "app": {
     "name": "Dynatrace Document Manager",
-    "version": "0.5.6",
+    "version": "0.5.7",
     "description": "Bulk management utilities for Dynatrace documents",
     "id": "my.dt.document.manager",
     "icon": "ui/assets/document.svg",

@@ -3,7 +3,7 @@
   "environmentUrl": "https://yhu28601.apps.dynatrace.com/",
   "app": {
     "name": "Dynatrace Lookup Table Manager",
-    "version": "0.5.6",
+    "version": "0.5.7",
     "description": "Bulk management utilities for Dynatrace lookup tables in Grail",
     "id": "my.dt.lookup.manager",
     "icon": "ui/assets/lookup.svg",
