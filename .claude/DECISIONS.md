@@ -5,6 +5,16 @@ See `rules/common/decisions.md` for the logging format and rules.
 
 ---
 
+## 2026-12-22 — Do Not Use `app.hidden` to Keep the App Off the Launcher
+
+**Chosen:** User decision: remove `"hidden": true` from `app.config.json` (shipped in 0.5.7, reverted in 0.5.8).
+**Alternatives:** Keep it hidden — rejected, a hidden app cannot be opened at all.
+**Why:** `app.hidden` is documented in the `dt-app` schema only as "Hides the listing in the App Launcher. Useful for widget apps". In practice, opening a hidden app's URL shows "This application is not available for direct access", so it is unusable for an app people open themselves. This was assumed to only unlist it; that assumption was wrong and was found only after deploying to the development tenant.
+**Trade-offs:** The app is listed in the App Launcher again. Restricting who sees or uses it has to be done with IAM policies, and no documented way to place a custom app page in the Settings menu was found.
+**Revisit if:** Dynatrace documents a supported way to register an app page in the Settings menu, or to unlist an app while keeping it directly reachable.
+
+---
+
 ## 2026-12-22 — Dependency Refresh: Majors Held Back by Upstream Peer Limits
 
 **Chosen:** User decision: upgrade everything to latest including majors, in an isolated git worktree (Node 22 via `.nvmrc`). Result: React 19.3, TypeScript 6.0.x, Strato 3.20, dt-app 1.24, tsx 4 — but `react-intl` pinned to `^7`, `eslint`/`@eslint/js` pinned to `^9`, `typescript` pinned to `~6.0`, and an `overrides` entry (`react-intl` → `typescript: $typescript`).
