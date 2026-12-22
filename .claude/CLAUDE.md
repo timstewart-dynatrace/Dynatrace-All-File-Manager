@@ -6,8 +6,7 @@
 
 - **App ID:** `my.dt.file.manager` (combined app; four standalone single-feature apps also deploy from this codebase — see "Deployment Targets" below)
 - **Version:** 0.5.5
-- **Sprint Environment:** https://xzj8412h.sprint.apps.dynatracelabs.com/
-- **Production Environment:** https://yhu28601.apps.dynatrace.com/
+- **Development Environment (team tenant):** https://yhu28601.apps.dynatrace.com/
 
 ## Tech Stack
 
@@ -130,7 +129,7 @@ import { getEnvironmentUrl } from "@dynatrace-sdk/app-environment";
 href={`${getEnvironmentUrl()}/ui/apps/dynatrace.notebooks/notebook/${id}`}
 
 // Wrong - hardcoded URL
-href={`https://xzj8412h.sprint.apps.dynatracelabs.com/ui/apps/dynatrace.notebooks/notebook/${id}`}
+href={`https://<your-tenant>.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/${id}`}
 ```
 
 ### Environment Shares

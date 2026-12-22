@@ -50,7 +50,7 @@ import { getEnvironmentUrl } from "@dynatrace-sdk/app-environment";
 href={`${getEnvironmentUrl()}/ui/apps/dynatrace.notebooks/notebook/${id}`}
 
 // Wrong - never hardcode
-href="https://xzj8412h.sprint.apps.dynatracelabs.com/..."
+href="https://<your-tenant>.apps.dynatrace.com/..."
 ```
 
 ## Routes & pages
@@ -134,6 +134,5 @@ export default async function (payload: any) {
 
 ## Environment configuration
 Deployments via `app.config.json`:
-- Sprint: `https://xzj8412h.sprint.apps.dynatracelabs.com/`
-- Production: `https://yhu28601.apps.dynatrace.com/`
+- Development (team tenant): `https://yhu28601.apps.dynatrace.com/`
 - Change `environmentUrl` before deploying to different environments

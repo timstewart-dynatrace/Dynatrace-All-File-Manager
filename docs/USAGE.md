@@ -27,8 +27,7 @@ npm install
 ### Configuration
 
 1. Update `app.config.json` with your environment URL:
-   - Sprint: `https://xzj8412h.sprint.apps.dynatracelabs.com/`
-   - Production: `https://yhu28601.apps.dynatrace.com/`
+   - Development (team tenant): `https://yhu28601.apps.dynatrace.com/`
 
 2. Ensure OAuth scopes are configured (see [Permissions](#permissions) below)
 

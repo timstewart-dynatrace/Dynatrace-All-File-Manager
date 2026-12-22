@@ -35,8 +35,7 @@ Follow [Semantic Versioning 2.0.0](https://semver.org/):
 
 **Environment Configuration:**
 - Change `environmentUrl` in `app.config.json` before deploying to different environments
-- Sprint: `https://xzj8412h.sprint.apps.dynatracelabs.com/`
-- Production: `https://yhu28601.apps.dynatrace.com/`
+- Development (team tenant): `https://yhu28601.apps.dynatrace.com/`
 
 ```bash
 npm run deploy
