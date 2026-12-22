@@ -7,6 +7,7 @@
     "description": "A collection of file management utilities for Dynatrace",
     "id": "my.dt.file.manager",
     "icon": "ui/assets/app-icon.svg",
+    "hidden": true,
     "scopes": [
       {
         "name": "document:documents:read",
