@@ -54,12 +54,12 @@ See `.claude/phases/` — always check the active phase file before starting wor
 
 ## Skills
 
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/SKILLS/strato-design-system/SKILL.md
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-document-api/SKILL.md
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-lookup-tables/SKILL.md
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/.agents/skills/dt-dql-essentials/SKILL.md
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-dql-examples/SKILL.md
-@/Users/Shared/GitHub/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-apis/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/Claude-AI-Template/SKILLS/strato-design-system/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-document-api/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-lookup-tables/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/dynatrace-for-ai/skills/dt-dql-essentials/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-dql-examples/SKILL.md
+@/Users/tim.stewart/GitHub/PROJECTS/CLAUDE/Claude-AI-Template/SKILLS/dynatrace-apis/SKILL.md
 
 ## Project-Specific Constraints
 
