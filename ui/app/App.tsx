@@ -1,4 +1,4 @@
-import { Page } from "@dynatrace/strato-components-preview/layouts";
+import { PageLayout } from "@dynatrace/strato-components/layouts";
 import React from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Header } from "./components/Header";
@@ -15,11 +15,11 @@ const singleFeature =
 
 export const App = () => {
   return (
-    <Page>
-      <Page.Header>
+    <PageLayout>
+      <PageLayout.Header>
         <Header />
-      </Page.Header>
-      <Page.Main>
+      </PageLayout.Header>
+      <PageLayout.Content>
         <Routes>
           <Route
             path="/"
@@ -56,7 +56,7 @@ export const App = () => {
             />
           )}
         </Routes>
-      </Page.Main>
-    </Page>
+      </PageLayout.Content>
+    </PageLayout>
   );
 };

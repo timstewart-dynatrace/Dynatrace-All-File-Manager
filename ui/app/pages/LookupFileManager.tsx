@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { Page } from "@dynatrace/strato-components-preview/layouts";
 import {
   Heading,
   Paragraph,
   Strong,
 } from "@dynatrace/strato-components/typography";
-import { Container, Flex } from "@dynatrace/strato-components/layouts";
+import { Container, Flex, PageLayout } from "@dynatrace/strato-components/layouts";
 import { Button } from "@dynatrace/strato-components/buttons";
 import { showToast } from "@dynatrace/strato-components-preview/notifications";
 import {
@@ -1160,16 +1159,16 @@ export const LookupFileManager = () => {
   };
 
   return (
-    <Page>
-      <Page.Header>
+    <PageLayout>
+      <PageLayout.Header>
         <Flex flexDirection="column" gap={8}>
           <Heading level={1}>Lookup File Manager</Heading>
           <Paragraph>
             Upload, manage, and delete lookup files stored in Dynatrace Grail.
           </Paragraph>
         </Flex>
-      </Page.Header>
-      <Page.Main>
+      </PageLayout.Header>
+      <PageLayout.Content>
         <Container>
           <Flex flexDirection="column" gap={32}>
             {/* Bulk Upload Section */}
@@ -2128,8 +2127,8 @@ export const LookupFileManager = () => {
             </div>
           </div>
         )}
-      </Page.Main>
-    </Page>
+      </PageLayout.Content>
+    </PageLayout>
   );
 };
 
